@@ -92,3 +92,25 @@
 0091 |     .to('#que-es', { yPercent: -25, autoAlpha: 0, duration: .9, ease: 'power1.in' }, 11.4);
 0092 |   return () => { palabras.revert(); navLogo.style.visibility = ''; };
 0093 | }
+
+0073 | export function animarIntro() {
+0074 |   const navLogo = document.getElementById('nav-logo'), pista = '#pista-scroll';
+0075 |   const palabras = new SplitText('.texto-intro', { type: 'words' });
+0076 |   const tl = gsap.timeline({
+0077 |     defaults: { ease: 'none' },
+0078 |     onUpdate() { sucio = true; navLogo.style.visibility = estado.subir >= .999 ? 'visible' : 'hidden'; },
+0079 |     scrollTrigger: { trigger: '#inicio', start: 'top top', end: () => '+=' + innerHeight * CONFIG.duracion.intro, pin: true, scrub: .6, invalidateOnRefresh: true },
+0080 |   });
+0081 |   navLogo.style.visibility = 'hidden';
+0082 |   tl.to(estado, { foto: V.fotogramas - 1, duration: 4 })
+0083 |     .to(pista, { autoAlpha: 0, duration: .3 }, .2)
+0084 |     .to(estado, { zoom: 1, duration: 2.4, ease: 'power1.out' }, 3.6)
+0085 |     .to(estado, { relleno: 1, duration: .6 }, 5.6)
+0086 |     .from('.nav-grupo', { autoAlpha: 0, y: -60, duration: .5, ease: 'power2.out' }, 6.3)
+0087 |     .to(estado, { subir: 1, duration: 1.2, ease: 'power2.inOut' }, 7)
+0088 |     .to('#que-es', { autoAlpha: 1, duration: .01 }, 7.8)
+0089 |     .from('#que-es h2', { yPercent: 120, opacity: 0, duration: .6, ease: 'power3.out' }, 7.8)
+0090 |     .from(palabras.words, { opacity: 0, y: 40, rotate: 8, stagger: .03, duration: .4, ease: 'back.out(2)' }, 8.1)
+0091 |     .to('#que-es', { yPercent: -25, autoAlpha: 0, duration: .9, ease: 'power1.in' }, 11.4);
+0092 |   return () => { palabras.revert(); navLogo.style.visibility = ''; };
+0093 | }
