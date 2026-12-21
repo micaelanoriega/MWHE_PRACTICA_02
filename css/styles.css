@@ -10,7 +10,11 @@
 
 /* ============ ESTADO BASE: sin animaciones, todo en flujo normal ============ */
 @layer components {
-  
+  .carga-3d { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; border: 8px solid #fff; border-top-color: var(--color-estrella); border-radius: 50%; animation: girar .8s linear infinite; }
+  .cargado .carga-3d { display: none; }
+  .entradas { position: relative; overflow: hidden; }
+  .rayos { background: repeating-conic-gradient(#0000cf 0 9deg, transparent 9deg 18deg); }
+  .estrella { width: min(86vw, 520px); height: min(86vw, 520px); margin-block: 0 1rem; touch-action: pan-y; cursor: grab; }
 }
 
 /* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
