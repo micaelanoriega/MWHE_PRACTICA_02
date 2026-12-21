@@ -347,6 +347,9 @@
   }
 }
 
+/* ============ KEYFRAMES AQUI ============ */
+@keyframes girar { to { transform: rotate(360deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
