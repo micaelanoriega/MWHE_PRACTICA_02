@@ -5,7 +5,7 @@
 @font-face { font-family: "SuperMario256"; src: url("../assets/fuentes/supermario256.woff2") format("woff2"); font-display: swap; }
 
 @layer base {
-  
+  model-viewer { width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
 }
 
 /* ============ ESTADO BASE: sin animaciones, todo en flujo normal ============ */
@@ -15,11 +15,12 @@
   .entradas { position: relative; overflow: hidden; }
   .rayos { background: repeating-conic-gradient(#0000cf 0 9deg, transparent 9deg 18deg); }
   .estrella { width: min(86vw, 520px); height: min(86vw, 520px); margin-block: 0 1rem; touch-action: pan-y; cursor: grab; }
+  .mundo-modelo { width: min(80vw, 460px); height: min(80vw, 460px); margin: 2rem auto; }
 }
 
 /* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
 @layer components {
- 
+ .con-scroll .mundo-modelo { --lado: min(84vw, 44svh); position: absolute; left: 50%; top: 50%; width: var(--lado); height: var(--lado); margin: calc(var(--lado) / -2); z-index: 2; }
 }
 
 /* ============ KEYFRAMES AQUI ============ */
