@@ -1,26 +1,249 @@
 /* Las capas se declaran en este orden para que Tailwind (utilities) siempre gane a los componentes */
 @layer theme, base, components, utilities;
 
-@font-face { font-family: "Ad Lib"; src: url("../assets/fuentes/adlib.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "SuperMario256"; src: url("../assets/fuentes/supermario256.woff2") format("woff2"); font-display: swap; }
+@font-face {
+  font-family: "Ad Lib";
+  src: url("../assets/fuentes/adlib.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "SuperMario256";
+  src: url("../assets/fuentes/supermario256.woff2") format("woff2");
+  font-display: swap;
+}
 
 @layer base {
-  
+  :focus-visible {
+    outline: 4px solid var(--color-estrella);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  button {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
 }
 
 /* ============ ESTADO BASE: sin animaciones, todo en flujo normal ============ */
 @layer components {
-  
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.6rem 1.4rem;
+    border: 4px solid #fff;
+    border-radius: 999px;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.45);
+    transition: translate 0.15s, box-shadow 0.15s, background-color 0.15s,
+      color 0.15s;
+  }
+  .boton:hover {
+    translate: 0 3px;
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.45);
+    background: #fff;
+    color: var(--color-noche);
+  }
+  .boton:active {
+    translate: 0 6px;
+    box-shadow: 0 0 0 rgb(0 0 0 / 0.45);
+  }
+  .boton-estrella {
+    background: var(--color-estrella);
+    color: var(--color-noche);
+  }
+  .boton-linea {
+    background: transparent;
+    color: #fff;
+  }
+  .boton-festival {
+    background: var(--color-festival);
+    color: #fff;
+    border-color: var(--color-noche);
+  }
+  .boton-grande {
+    font-size: 1.5rem;
+    padding: 0.9rem 2.2rem;
+  }
+  .boton-nav {
+    border-width: 3px;
+    box-shadow: none;
+  }
+}
+
+/* Puerta / carga */
+.puerta {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  perspective: 1600px;
+  background: var(--color-estrella);
+}
+.js .puerta {
+  display: block;
+}
+.puerta-hoja {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(#000063 4px, transparent 4px) 0 0 / 72px 72px,
+    linear-gradient(90deg, #000063 4px, transparent 4px) 0 0 / 72px 72px,
+    var(--color-festival);
+}
+.barra {
+  height: 22px;
+  padding: 4px;
+  border: 4px solid #fff;
+  border-radius: 99px;
+}
+.barra span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--color-estrella);
+}
+
+/* Navegación */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 0;
+}
+.nav-logo {
+  display: block;
+  width: clamp(74px, 8vw, 112px);
+  flex: none;
+}
+.nav-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pastilla {
+  gap: 0.25rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-noche);
+}
+.icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  transition: color 0.2s, scale 0.2s;
+}
+.icono svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+.icono:hover,
+.icono[aria-current] {
+  color: var(--c);
+  scale: 1.15;
+}
+.pastilla-boton {
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-noche);
+  color: #fff;
+}
+.pastilla-boton:not(.hidden) {
+  display: inline-flex;
+}
+.pastilla-boton:hover {
+  background: #fff;
+  color: var(--color-noche);
+}
+.ondas {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+.ondas i {
+  width: 4px;
+  height: 5px;
+  border-radius: 4px;
+  background: currentColor;
+}
+[aria-pressed="true"] .ondas i {
+  height: 100%;
+  animation: onda 0.5s ease-in-out infinite alternate;
+}
+[aria-pressed="true"] .ondas i:nth-child(2) {
+  animation-delay: -0.25s;
+}
+[aria-pressed="true"] .ondas i:nth-child(3) {
+  animation-delay: -0.4s;
+}
+.rayas,
+.rayas::before,
+.rayas::after {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  content: "";
+  transition: transform 0.2s;
+}
+.rayas {
+  position: relative;
+}
+.rayas::before,
+.rayas::after {
+  position: absolute;
+}
+.rayas::before {
+  top: -7px;
+}
+.rayas::after {
+  top: 7px;
+}
+[aria-expanded="true"] .rayas {
+  background: transparent;
+}
+[aria-expanded="true"] .rayas::before {
+  transform: translateY(7px) rotate(45deg);
+}
+[aria-expanded="true"] .rayas::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+.menu-movil {
+  position: absolute;
+  top: 104px;
+  left: 12px;
+  right: 12px;
+  padding: 1.25rem 1.5rem;
+  border: 4px solid #fff;
+  border-radius: 28px;
+  background: var(--color-noche);
+  animation: caer 0.25s ease-out;
 }
 
 /* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
 @layer components {
- 
 }
 
 /* ============ KEYFRAMES AQUI ============ */
 
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
