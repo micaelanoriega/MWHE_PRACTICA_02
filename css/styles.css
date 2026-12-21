@@ -25,6 +25,13 @@
   .boton-nav { border-width: 3px; box-shadow: none; }
 
   .etiqueta { display: inline-block; padding: .35rem .9rem; border-radius: 999px; background: var(--color-noche); color: #fff; font-size: 1.125rem; line-height: 1.2; }
+
+
+  /* Mundos */
+  .mundo { position: relative; overflow: hidden; padding: 6rem 1.25rem; }
+  .mundo > * { position: relative; }
+  .mundo .fondo { position: absolute; inset: 0; }
+  .mundo-logo img { display: block; width: min(86vw, 820px); height: auto; margin-inline: auto; }
 }
 
 /* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
