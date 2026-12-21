@@ -49,6 +49,14 @@
     
     <div id="mundos" class="escena">
       <section id="yoshi" class="mundo mundo-yoshi" data-lado="derecha" aria-labelledby="titulo-yoshi">
+       <div class="mundo-modelo"><div class="tiembla h-full w-full" data-fuerza="1.4">
+          <model-viewer src="assets/modelos/yoshi.glb" alt="Huevo con auriculares en 3D" camera-orbit="0deg 82deg 105%" field-of-view="26deg" min-field-of-view="10deg" interaction-prompt="none" interpolation-decay="40" disable-zoom disable-tap loading="eager" shadow-intensity="0" exposure="1.1" tone-mapping="neutral"><div slot="progress-bar" class="carga-3d"></div></model-viewer>
+        </div></div>
+      </section>
+      <section id="luigi" class="mundo mundo-luigi" data-lado="izquierda" aria-labelledby="titulo-luigi">
+        <div class="mundo-modelo"><div class="tiembla h-full w-full" data-fuerza="1.4">
+          <model-viewer src="assets/modelos/luigi.glb" alt="Fantasma con auriculares en 3D" camera-orbit="0deg 82deg 105%" field-of-view="26deg" min-field-of-view="10deg" interaction-prompt="none" interpolation-decay="40" disable-zoom disable-tap loading="eager" shadow-intensity="0" exposure="1.1" tone-mapping="neutral"><div slot="progress-bar" class="carga-3d"></div></model-viewer>
+        </div></div>
         <div class="fondo" aria-hidden="true"></div>
           <h2 id="titulo-yoshi" class="mundo-logo">
             <img class="tiembla" data-fuerza="1.2" src="assets/logos/yoshi.svg" width="1773" height="698" alt="Yoshis Egg Me Hard">
@@ -146,13 +154,25 @@
         
       </section>
       <section id="mario" class="mundo mundo-mario" data-lado="derecha" aria-labelledby="titulo-mario">
-       
+       <div class="mundo-modelo"><div class="tiembla h-full w-full" data-fuerza="1.4">
+          <model-viewer src="assets/modelos/mario.glb" alt="Seta con auriculares en 3D" camera-orbit="0deg 82deg 105%" field-of-view="26deg" min-field-of-view="10deg" interaction-prompt="none" interpolation-decay="40" disable-zoom disable-tap loading="eager" shadow-intensity="0" exposure="1.1" tone-mapping="neutral"><div slot="progress-bar" class="carga-3d"></div></model-viewer>
+        </div></div>
       </section>
     </div>
 
     <!-- 4. ESTRELLA + ENTRADAS -->
     <section id="entradas" class="entradas bg-festival" aria-labelledby="titulo-entradas">
-      
+      <div class="rayos" aria-hidden="true"></div>
+      <div class="relative flex flex-col items-center px-5 pb-28 pt-40 text-center">
+        <h2 id="titulo-entradas" class="aparece font-titulo text-5xl leading-none text-estrella sm:text-7xl lg:text-8xl">Coge la estrella</h2>
+        <p class="aparece mt-5 max-w-[42ch] text-lg leading-relaxed md:text-xl">Dura diez segundos y te hace invencible. La entrada dura tres noches y no promete tanto.</p>
+        <div id="estrella" class="estrella">
+          <div class="tiembla h-full w-full" data-fuerza="1.2">
+            <model-viewer src="assets/modelos/estrella.glb" alt="Estrella amarilla en 3D que gira al pasar el ratón" camera-orbit="0deg 88deg 105%" field-of-view="26deg" min-field-of-view="10deg" interaction-prompt="none" interpolation-decay="40" disable-zoom disable-tap loading="eager" exposure="1.15" shadow-intensity="0" tone-mapping="neutral"><div slot="progress-bar" class="carga-3d"></div></model-viewer>
+          </div>
+        </div>
+        <button type="button" id="abrir-entradas" class="boton boton-estrella boton-grande">Comprar entrada</button>
+      </div>
     </section>
   </main>
 
