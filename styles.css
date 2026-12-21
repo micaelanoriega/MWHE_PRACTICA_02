@@ -1,10 +1,42 @@
-  /* Intro */
-  .lienzo { display: block; width: 100%; height: 100svh; }
-  .pista-scroll { display: none; }
+/* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
+@layer components {}
+  .con-scroll .escena { position: relative; height: 100vh; height: 100lvh; overflow: hidden; }
+  .con-scroll .lienzo { position: absolute; inset: 0; height: 100%; }
+  .con-scroll .pista-scroll { display: block; position: absolute; left: 50%; bottom: 72px; translate: -50% 0; padding: .4rem 1.1rem; border-radius: 99px; background: var(--color-noche); font-size: 1.125rem; animation: saltar .8s ease-in-out infinite alternate; }
+  .con-scroll .que-es { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; visibility: hidden; }
+  .con-scroll .paneles { height: 100%; }
+  @media (max-width: 767px) { .con-scroll .panel-info { padding: 1rem; height: 100%; justify-content: center; } .con-scroll .panel:first-child .panel-info { padding-top: 6.5rem; } .con-scroll .panel-info img { width: min(64vw, 250px); } }
+  .con-scroll .panel { min-height: 0; }
+  .con-scroll .mundo { position: absolute; inset: 0; padding: 0; visibility: hidden; }
+  .con-scroll .mundo-yoshi { visibility: visible; }
+  .con-scroll .mundo-logo { position: absolute; inset: 0; display: grid; place-items: center; z-index: 4; }
+  .con-scroll .mundo-modelo { --lado: min(84vw, 44svh); position: absolute; left: 50%; top: 50%; width: var(--lado); height: var(--lado); margin: calc(var(--lado) / -2); z-index: 2; }
+  .con-scroll .mundo-texto, .con-scroll .mundo-cartel { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 4svh; margin: 0; z-index: 3; }
+  .con-scroll .fotos { position: absolute; inset: 0; display: block; max-width: none; margin: 0; }
+  .con-scroll .foto { position: absolute; width: 40vw; z-index: 1; }
+  .con-scroll .foto:nth-child(even) { z-index: 3; }
+  /* las fotos impares pasan por detrás del modelo y las pares por delante */
+  .con-scroll .fotos { display: contents; }
+  .con-scroll .foto:nth-child(1) { left: 4%; top: 17%; } .con-scroll .foto:nth-child(2) { left: 57%; top: 22%; }
+  .con-scroll .foto:nth-child(3) { left: 62%; top: 43%; } .con-scroll .foto:nth-child(4) { left: -4%; top: 55%; }
+  .con-scroll .foto:nth-child(5) { left: 30%; top: 70%; } .con-scroll .foto:nth-child(6) { left: 56%; top: 76%; }
+  /* móvil bajito: se compacta el texto */
+  @media (max-width: 767px) and (max-height: 720px) {
+    .con-scroll .mundo-modelo { --lado: min(84vw, 34svh); } .con-scroll .mundo-texto h3 { font-size: 1.4rem !important; margin-top: .6rem !important; } .con-scroll .parrafo { font-size: 1rem !important; line-height: 1.45 !important; margin-top: .6rem !important; }
+  }
+  @media (min-width: 768px) {
+    .con-scroll .mundo-modelo { --lado: min(46vw, 70vh); }
+    .con-scroll .mundo-texto, .con-scroll .mundo-cartel { top: 120px; bottom: 24px; width: 42vw; max-width: 660px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .con-scroll [data-lado="derecha"] :is(.mundo-texto, .mundo-cartel) { left: auto; right: 5vw; }
+    .con-scroll [data-lado="izquierda"] :is(.mundo-texto, .mundo-cartel) { left: 5vw; right: auto; }
+    .con-scroll .foto { width: 23vw; }
+    .con-scroll .foto:nth-child(1) { left: 13%; top: 15%; } .con-scroll .foto:nth-child(2) { left: 60%; top: 13%; }
+    .con-scroll .foto:nth-child(3) { left: 72%; top: 42%; } .con-scroll .foto:nth-child(4) { left: 4%; top: 45%; }
+    .con-scroll .foto:nth-child(5) { left: 26%; top: 66%; } .con-scroll .foto:nth-child(6) { left: 55%; top: 68%; }
+  }
 
-  /* Tres días */
-  .panel { position: relative; overflow: hidden; flex: 1 1 0; min-height: 70svh; }
-  .panel-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-  .panel-info { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 9.5rem 1.25rem 2rem; }
-  .panel-info img { width: min(100%, 400px); height: auto; }
+@keyframes saltar { to { transform: translateY(12px); } }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
