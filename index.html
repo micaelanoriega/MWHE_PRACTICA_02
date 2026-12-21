@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mario Magic Trip</title>
+  <meta name="claude:search" content="Web de un festival ficticio de tres noches que se cuenta con el scroll">
+  <meta name="description" content="Tres noches, tres mundos y un sistema de sonido que se oye desde el baño. Proyecto académico de scroll storytelling.">
+  <link rel="icon" href="assets/logos/festival.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fuentes/adlib.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+  <style type="text/tailwindcss">
+    @theme static {
+      --color-noche: #05050f;
+      --color-festival: #0000b4;
+      --color-estrella: #ffd000;
+      --color-yoshi: #4ccc1c;
+      --color-yoshi-oscuro: #00391f;
+      --color-luigi: #8f52ff;
+      --color-luigi-oscuro: #1d0740;
+      --color-mario: #dd0000;
+      --color-mario-oscuro: #3d0000;
+      --font-titulo: "SuperMario256", "Arial Black", sans-serif;
+      --font-texto: "Ad Lib", "Trebuchet MS", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-noche font-texto text-white">
+
+  
+
+  <header id="nav" class="nav">
+    
+  </header>
+
+  <main>
+    <!-- 1. INTRO: 90 fotogramas, salida por la estrella de la O, logo y párrafo -->
+    <section id="inicio" class="escena bg-noche" aria-labelledby="titulo-inicio">
+     
+    </section>
+
+    <!-- 2. LOS TRES MUNDOS A LA VEZ -->
+    <section id="dias" class="escena" aria-label="Los tres días">
+      
+    </section>
+
+    <!-- 3. CADA MUNDO EN DETALLE -->
+    <div id="mundos" class="escena">
+      <section id="yoshi" class="mundo mundo-yoshi" data-lado="derecha" aria-labelledby="titulo-yoshi">
+       
+      </section>
+      <section id="luigi" class="mundo mundo-luigi" data-lado="izquierda" aria-labelledby="titulo-luigi">
+        
+      </section>
+      <section id="mario" class="mundo mundo-mario" data-lado="derecha" aria-labelledby="titulo-mario">
+       
+      </section>
+    </div>
+
+    <!-- 4. ESTRELLA + ENTRADAS -->
+    <section id="entradas" class="entradas bg-festival" aria-labelledby="titulo-entradas">
+      
+    </section>
+  </main>
+
+  <!-- 5. CONTINUE? -->
+  <footer id="continue" class="continue bg-noche px-5 pb-10 pt-24 text-center">
+    
+  </footer>
+
+  <!-- POP-UP DE ENTRADAS -->
+  <dialog id="popup" class="popup" aria-labelledby="titulo-popup">
+    
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

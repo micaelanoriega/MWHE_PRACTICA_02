@@ -1,0 +1,26 @@
+/* Las capas se declaran en este orden para que Tailwind (utilities) siempre gane a los componentes */
+@layer theme, base, components, utilities;
+
+@font-face { font-family: "Ad Lib"; src: url("../assets/fuentes/adlib.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "SuperMario256"; src: url("../assets/fuentes/supermario256.woff2") format("woff2"); font-display: swap; }
+
+@layer base {
+  
+}
+
+/* ============ ESTADO BASE: sin animaciones, todo en flujo normal ============ */
+@layer components {
+  
+}
+
+/* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
+@layer components {
+ 
+}
+
+/* ============ KEYFRAMES AQUI ============ */
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
