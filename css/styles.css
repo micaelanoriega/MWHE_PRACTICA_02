@@ -32,11 +32,25 @@
   .mundo > * { position: relative; }
   .mundo .fondo { position: absolute; inset: 0; }
   .mundo-logo img { display: block; width: min(86vw, 820px); height: auto; margin-inline: auto; }
+
+  .mundo-texto, .mundo-cartel { max-width: 40rem; margin: 2rem auto; }
+  .fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 60rem; margin: 2rem auto; }
+  .foto { margin: 0; }
+  .foto img { display: block; width: 100%; height: auto; border: 6px solid #fff; border-radius: 18px; }
+
+  .mundo-yoshi { background: var(--color-yoshi); color: var(--color-yoshi-oscuro); }
+  .mundo-yoshi .fondo { background: radial-gradient(ellipse 46% 40% at center, #62dd32 98%, transparent) 0 0 / 360px 420px, radial-gradient(ellipse 30% 26% at center, #62dd32 98%, transparent) 180px 210px / 360px 420px; animation: huevos 24s linear infinite; }
+  .mundo-luigi { background: var(--color-luigi-oscuro); color: #fff; }
+  .mundo-luigi .fondo { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 45%), #a779ff 0, #6c1fb3 22vmin, transparent 62vmin); }
+  .mundo-mario { background: var(--color-mario); color: #fff; }
+  .mundo-mario .fondo, .rayos { position: absolute; left: 50%; top: 50%; right: auto; bottom: auto; width: 220vmax; height: 220vmax; margin: -110vmax; background: repeating-conic-gradient(#c00000 0 10deg, transparent 10deg 20deg); animation: girar 60s linear infinite; }
 }
 
 /* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
 @layer components {
- 
+   .con-scroll .mundo { position: absolute; inset: 0; padding: 0; visibility: hidden; }
+  .con-scroll .mundo-yoshi { visibility: visible; }
+  .con-scroll .mundo-logo { position: absolute; inset: 0; display: grid; place-items: center; z-index: 4; }
 }
 
 /* ============ KEYFRAMES AQUI ============ */
