@@ -21,23 +21,9 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
 
-    <style type="text/tailwindcss">
-      @theme static {
-        --color-noche: #05050f;
-        --color-festival: #0000b4;
-        --color-estrella: #ffd000;
-        --color-yoshi: #4ccc1c;
-        --color-yoshi-oscuro: #00391f;
-        --color-luigi: #8f52ff;
-        --color-luigi-oscuro: #1d0740;
-        --color-mario: #dd0000;
-        --color-mario-oscuro: #3d0000;
-        --font-titulo: "SuperMario256", "Arial Black", sans-serif;
-        --font-texto: "Ad Lib", "Trebuchet MS", sans-serif;
-      }
-    </style>
   </head>
   <body class="bg-noche font-texto text-white">
     <!-- PUERTA: pantalla de carga + entrada con o sin sonido -->
@@ -1064,7 +1050,7 @@
 
     <!-- VISOR DE FOTOS -->
     <dialog id="visor" class="visor" aria-label="Foto en grande">
-      <img id="visor-img" src="" alt="" />
+      <img id="visor-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
       <button
         type="button"
         id="visor-cerrar"

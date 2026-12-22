@@ -960,9 +960,14 @@
       bottom: 0.9rem;
       font-size: 1rem;
     }
+    /* el DJ se funde por los lados con el degradado del panel, sin corte recto */
     .con-scroll .paneles .panel .panel-foto img {
+      width: auto;
+      max-width: 100%;
       height: 58%;
       transform: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
     }
     /* mundos: texto más compacto */
     .con-scroll .mundo-texto h3 {
