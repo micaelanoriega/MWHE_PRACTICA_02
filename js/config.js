@@ -1,8 +1,7 @@
-// Todo lo que vais a cambiar está aquí.
 export const CONFIG = {
-  video: {
+    video: {
     fotogramas: 80,
-    ruta: (n) => `assets/video/frame${String(n - 1).padStart(2, "0")}.webp`,
+    ruta: n => `assets/video/frame${String(n - 1).padStart(2, '0')}.webp`,
     foco: { x: 0.5, y: 0.42 },
   },
   // Cuánto scroll dura cada tramo, en alturas de pantalla
@@ -12,9 +11,11 @@ export const CONFIG = {
   // Música. Con "pista" vacía suena la base sintetizada.
   // Para usar un tema vuestro: pista: 'assets/audio/yoshi.mp3' y su bpm exacto (un bucle que empiece en el primer bombo).
   musica: {
-    bano: { bpm: 128, pista: "" },
-    yoshi: { bpm: 122, pista: "" },
-    luigi: { bpm: 138, pista: "" },
-    mario: { bpm: 150, pista: "" },
+
+    bano:  { bpm: 128, pista: '' },
+    yoshi: { bpm: 122, pista: '' },
+    luigi: { bpm: 138, pista: '' },
+    mario: { bpm: 150, pista: '' },
+
   },
 };
