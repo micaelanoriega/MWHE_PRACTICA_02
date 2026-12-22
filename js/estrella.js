@@ -1,4 +1,3 @@
-// La estrella se comporta como una peonza: el ratón (o el dedo) le da impulso, el rozamiento la frena y un muelle la coloca.
 export function iniciarEstrella(quieto) {
   const caja = document.getElementById('estrella'), mv = caja.querySelector('model-viewer');
   if (quieto) return;
