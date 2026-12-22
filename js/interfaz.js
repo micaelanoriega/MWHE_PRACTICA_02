@@ -66,3 +66,54 @@ export function iniciarNav(irA) {
     .querySelectorAll("[data-sonido]")
     .forEach((b) => b.addEventListener("click", () => alternar()));
 }
+export function iniciarEntradas(lenis) {
+  const d = $("#popup"),
+    f = $("#form-entradas"),
+    cant = $("#cantidad");
+  const num = () => Math.max(1, Math.min(6, Math.round(+cant.value) || 1));
+  const tipo = () => f.querySelector("[name=tipo]:checked");
+  const total = () => {
+    $("#total").textContent = tipo().value * num() + " EUR";
+    $("#campo-noche").hidden = tipo().value !== "45";
+  };
+  const paso = (hecho) => {
+    $("#paso-elegir").hidden = hecho;
+    $("#paso-hecho").hidden = !hecho;
+  };
+  $("#abrir-entradas").addEventListener("click", () => {
+    paso(false);
+    total();
+    d.showModal();
+    lenis()?.stop();
+  });
+  d.addEventListener("close", () => lenis()?.start());
+  $("#cerrar-popup").addEventListener("click", () => d.close());
+  d.addEventListener("click", (e) => {
+    if (e.target === d) d.close();
+  });
+  f.addEventListener("input", total);
+  cant.addEventListener("change", () => {
+    cant.value = num();
+    total();
+  });
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    cant.value = num();
+    total();
+    $("#resumen").textContent = `${num()} x ${
+      tipo().closest("label").querySelector("b").textContent
+    }${tipo().value === "45" ? ", " + $("#noche").value : ""}. Habrían sido ${
+      $("#total").textContent
+    }.`;
+    paso(true);
+    $("#otra").focus();
+  });
+  $("#otra").addEventListener("click", () => paso(false));
+}
+// "Volver al baño": vuelve arriba y recarga la web, así se empieza de cero desde la puerta
+export function iniciarPie() {
+  $("#volver-bano").addEventListener("click", () => {
+    scrollTo(0, 0);
+    location.reload();
+  });
+}
