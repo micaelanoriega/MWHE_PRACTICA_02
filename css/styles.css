@@ -104,3 +104,173 @@
   .tipo span { flex: 1; line-height: 1.35; } .tipo b { display: block; font-size: 1.25rem; font-weight: 400; } .tipo em { font-style: normal; white-space: nowrap; }
   .campo { width: 100%; min-height: 48px; padding: .5rem .8rem; border: 4px solid var(--color-noche); border-radius: 16px; background: #fff; font-size: 1.0625rem; }
 }
+
+/* ============ CON SCROLL: solo si el sistema permite movimiento (clase que pone main.js) ============ */
+@layer components {
+  .con-scroll .escena { position: relative; height: 100vh; height: 100lvh; overflow: hidden; }
+  .con-scroll .lienzo { position: absolute; inset: 0; height: 100%; }
+  .con-scroll .pista-scroll { display: block; position: absolute; left: 50%; bottom: 72px; translate: -50% 0; padding: .4rem 1.1rem; border-radius: 99px; background: var(--color-noche); font-size: 1.125rem; animation: saltar .8s ease-in-out infinite alternate; }
+  .con-scroll .que-es { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; visibility: hidden; }
+  .con-scroll .paneles { height: 100%; }
+  @media (max-width: 767px) { .con-scroll .panel-info { padding: 1rem; height: 100%; justify-content: center; } .con-scroll .panel:first-child .panel-info { padding-top: 6.5rem; } .con-scroll .panel-info img { width: min(64vw, 250px); } }
+  .con-scroll .panel { min-height: 0; }
+  .con-scroll .mundo { position: absolute; inset: 0; padding: 0; visibility: hidden; }
+  .con-scroll .mundo-yoshi { visibility: visible; }
+  .con-scroll .mundo-logo { position: absolute; inset: 0; display: grid; place-items: center; z-index: 4; }
+  .con-scroll .mundo-modelo { --lado: min(84vw, 44svh); position: absolute; left: 50%; top: 50%; width: var(--lado); height: var(--lado); margin: calc(var(--lado) / -2); z-index: 2; }
+  .con-scroll .mundo-texto, .con-scroll .mundo-cartel { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 4svh; margin: 0; z-index: 3; }
+  .con-scroll .fotos { position: absolute; inset: 0; display: block; max-width: none; margin: 0; }
+  .con-scroll .foto { position: absolute; width: 40vw; z-index: 1; }
+  .con-scroll .foto:nth-child(even) { z-index: 3; }
+  /* las fotos impares pasan por detrás del modelo y las pares por delante */
+  .con-scroll .fotos { display: contents; }
+  .con-scroll .foto:nth-child(1) { left: 4%; top: 17%; } .con-scroll .foto:nth-child(2) { left: 57%; top: 22%; }
+  .con-scroll .foto:nth-child(3) { left: 62%; top: 43%; } .con-scroll .foto:nth-child(4) { left: -4%; top: 55%; }
+  .con-scroll .foto:nth-child(5) { left: 30%; top: 70%; } .con-scroll .foto:nth-child(6) { left: 56%; top: 76%; }
+  /* móvil bajito: se compacta el texto */
+  @media (max-width: 767px) {
+    .con-scroll .mundo-modelo { --lado: min(84vw, 34svh); } .con-scroll .mundo-texto h3 { font-size: 1.4rem !important; margin-top: .6rem !important; } .con-scroll .parrafo { font-size: 1rem !important; line-height: 1.45 !important; margin-top: .6rem !important; }
+  }
+  @media (min-width: 768px) {
+    .con-scroll .mundo-modelo { --lado: min(46vw, 70vh); }
+    .con-scroll .mundo-texto, .con-scroll .mundo-cartel { top: 120px; bottom: 24px; width: 42vw; max-width: 660px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .con-scroll [data-lado="derecha"] :is(.mundo-texto, .mundo-cartel) { left: auto; right: 5vw; }
+    .con-scroll [data-lado="izquierda"] :is(.mundo-texto, .mundo-cartel) { left: 5vw; right: auto; }
+    .con-scroll .foto { width: 23vw; }
+    .con-scroll .foto:nth-child(1) { left: 13%; top: 15%; } .con-scroll .foto:nth-child(2) { left: 60%; top: 13%; }
+    .con-scroll .foto:nth-child(3) { left: 72%; top: 42%; } .con-scroll .foto:nth-child(4) { left: 4%; top: 45%; }
+    .con-scroll .foto:nth-child(5) { left: 26%; top: 66%; } .con-scroll .foto:nth-child(6) { left: 55%; top: 68%; }
+  }
+}
+
+@keyframes onda { from { height: 25%; } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes saltar { to { transform: translateY(12px); } }
+@keyframes caer { from { transform: translateY(-24px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ============ FOTOS CURVAS EN ÓRBITA + VISOR ============ */
+@layer components {
+  .foto-boton { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 18px; cursor: zoom-in; }
+  .foto-boton img { transition: scale .2s; }
+  .foto-boton:hover img { scale: 1.03; }
+  .curva { display: none; }
+
+  .con-scroll .mundo .foto { left: 50%; top: 50%; width: min(54vw, 300px); }
+  @media (min-width: 768px) { .con-scroll .mundo .foto { width: min(22vw, 380px); } }
+  .con-scroll .foto-boton img { display: none; }
+  /* la tarjeta: cada tira es un trozo de la foto girado sobre un cilindro */
+  .con-scroll .curva { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; perspective: 900px; }
+  .tira { position: absolute; top: 0; left: 50%; width: calc(var(--w) / var(--n) + 1.5px); height: 100%; margin-left: calc(var(--w) / var(--n) / -2);
+    background: var(--img) no-repeat calc(var(--ox) - var(--i) * var(--w) / var(--n)) var(--oy) / var(--bw) var(--bh);
+    border-block: 5px solid #fff; background-origin: border-box;
+    transform: translateZ(calc(var(--r) * -1)) rotateY(var(--a)) translateZ(var(--r));
+    filter: brightness(calc(1 - var(--sombra, 0))); backface-visibility: hidden; }
+  .tira:first-child { border-left: 5px solid #fff; border-radius: 16px 0 0 16px; }
+  .tira:last-child { border-right: 5px solid #fff; border-radius: 0 16px 16px 0; }
+  .con-scroll .foto-boton:hover .tira { border-color: var(--color-estrella); }
+  /* el personaje no debe tapar los clics a las fotos que pasan por detrás */
+  .con-scroll .mundo-modelo { pointer-events: none; }
+
+  .visor { width: 100vw; height: 100svh; max-width: none; max-height: none; margin: 0; padding: clamp(1rem, 4vw, 3rem); border: 0; background: transparent; overflow: hidden; }
+  .visor[open] { display: grid; place-items: center; animation: caer .25s ease-out; }
+  .visor::backdrop { background: rgb(0 0 12 / .88); }
+  .visor img { max-width: 100%; max-height: calc(100svh - 7rem); border: 6px solid #fff; border-radius: 22px; cursor: zoom-out; }
+  .visor-cerrar { position: fixed; top: 1rem; right: 1rem; border: 3px solid #fff; }
+  .visor-flecha { position: fixed; top: 50%; margin-top: -24px; border: 3px solid #fff; }
+  .visor-ant { left: 1rem; } .visor-sig { right: 1rem; }
+  .visor-num { position: fixed; bottom: 1.2rem; left: 50%; translate: -50% 0; margin: 0; padding: .3rem 1rem; border-radius: 99px; background: var(--color-noche); color: #fff; font-size: 1.125rem; }
+}
+
+/* ============ LUZ QUE SE ABRE EN LOS TRES DÍAS ============ */
+@layer components {
+  .foco { display: none; }
+  /* capa oscura con un agujero redondo muy difuminado; --r es el tamaño de la luz.
+     Encima, un halo suave del color de la luz justo en el borde, para que parezca que ilumina */
+  .con-scroll .foco { display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 45%, transparent calc(var(--r, -24vmax) - 6vmax), rgb(255 240 200 / .22) calc(var(--r, -24vmax) + 4vmax), transparent calc(var(--r, -24vmax) + 16vmax)),
+      radial-gradient(circle at 50% 45%, transparent var(--r, -24vmax), var(--color-noche) calc(var(--r, -24vmax) + 24vmax)); }
+  .con-scroll .panel-info { z-index: 7; }
+}
+
+/* ============ FONDOS ILUSTRADOS DE CADA MUNDO CON LUZ EN MOVIMIENTO ============ */
+@layer components {
+  /* la ilustración va casi a oscuras; una luz suave y grande la recorre despacio */
+  .mundo .fondo { overflow: hidden; background: var(--ilus) center / cover no-repeat; }
+  .mundo-yoshi .fondo { --ilus: url("../assets/fondos/yoshi.webp"); --luz: 200 255 150; }
+  .mundo-luigi .fondo { --ilus: url("../assets/fondos/luigi.webp"); --luz: 205 160 255; }
+  .mundo-mario .fondo { --ilus: url("../assets/fondos/mario.webp"); --luz: 255 170 140; }
+  .mundo .fondo::before, .mundo .fondo::after { content: ""; position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; will-change: transform; }
+  /* oscuridad con un hueco de luz: se mueve con transform, que es lo más ligero para el ordenador */
+  .mundo .fondo::after { background: radial-gradient(circle at 50% 50%, transparent 0, rgb(0 0 0 / .18) 14%, rgb(0 0 0 / .62) 34%, rgb(0 0 0 / .72) 50%); animation: luz-a 23s ease-in-out infinite alternate; }
+  /* segundo brillo, más pequeño y de color, que va a otro ritmo */
+  .mundo .fondo::before { z-index: 1; background: radial-gradient(circle at 50% 50%, rgb(var(--luz) / .16) 0, rgb(var(--luz) / .05) 12%, transparent 24%); animation: luz-b 17s ease-in-out infinite alternate; }
+  .mundo-luigi .fondo::after { background: radial-gradient(circle at 50% 50%, transparent 0, rgb(0 0 0 / .25) 11%, rgb(0 0 0 / .7) 28%, rgb(0 0 0 / .8) 50%); animation-duration: 29s; }
+  .mundo-mario .fondo::after { animation-duration: 19s; }
+}
+@keyframes luz-a { 0% { transform: translate(-14%, -9%); } 35% { transform: translate(12%, -4%); } 70% { transform: translate(-4%, 12%); } 100% { transform: translate(15%, 8%); } }
+@keyframes luz-b { 0% { transform: translate(16%, 10%); } 50% { transform: translate(-12%, -2%); } 100% { transform: translate(6%, -13%); } }
+
+/* ============ MÓVIL: TRES DÍAS CON EL DJ DEBAJO DEL LOGO ============ */
+@media (max-width: 767px) {
+  .con-scroll .paneles .panel:first-child { flex-grow: 1.3; }
+  .con-scroll .panel-info { justify-content: flex-start; gap: .4rem; padding: .8rem 1rem 0; }
+  .con-scroll .panel:first-child .panel-info { padding-top: 6.2rem; }
+  .con-scroll .panel-info img { width: min(48vw, 200px); }
+  .con-scroll .panel-info .horario { font-size: .95rem; }
+  .con-scroll .panel-info .etiqueta { position: absolute; left: .9rem; bottom: .9rem; font-size: 1rem; }
+  /* el DJ ocupa solo la parte de abajo del panel, así el logo no le tapa la cara */
+  .con-scroll .paneles .panel .panel-foto img { height: 58%; transform: none; }
+}
+
+/* velo verde con el que entra el mundo de Yoshi (lo crea mundos.js) */
+.velo { position: absolute; inset: 0; pointer-events: none; }
+
+/* ============ ESTRELLA DORADA CON BRILLO ============ */
+@layer components {
+  .estrella { position: relative; }
+  /* resplandor dorado detrás de la estrella: late con el bombo (--golpe lo pone main.js) */
+  .halo { position: absolute; inset: -18%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgb(255 220 90 / .9) 0, rgb(255 175 20 / .5) 26%, rgb(255 150 0 / .18) 46%, transparent 68%);
+    transform: scale(calc(.94 + var(--golpe, 0) * .14)); opacity: calc(.75 + var(--golpe, 0) * .25); animation: respirar 3.2s ease-in-out infinite alternate; }
+  /* chispas de cuatro puntas que aparecen y desaparecen alrededor */
+  .destellos { position: absolute; inset: -6%; pointer-events: none; z-index: 1; }
+  .destellos i { position: absolute; left: var(--x); top: var(--y); width: calc(54px * var(--s)); aspect-ratio: 1; margin: calc(-27px * var(--s));
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    background: linear-gradient(#fffbe6, #ffd34d);
+    opacity: 0; animation: chispa var(--t) ease-in-out var(--d) infinite; }
+}
+@keyframes respirar { to { filter: brightness(1.15); } }
+@keyframes chispa { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } 60% { opacity: .9; transform: scale(.85) rotate(60deg); } }
+
+/* orden de profundidad de la órbita: las fotos de detrás van de 1 a 49, el personaje en 50 y las de delante de 51 a 99,
+   así una foto más cercana siempre tapa a una más lejana. Textos y logo, por encima de todo. */
+.con-scroll .mundo .mundo-modelo { z-index: 50; }
+.con-scroll .mundo .mundo-texto, .con-scroll .mundo .mundo-cartel { z-index: 100; }
+.con-scroll .mundo .mundo-logo { z-index: 101; }
+
+/* ============ PIE DE PÁGINA ============ */
+@layer components {
+  .pie-banda { background: var(--color-festival); }
+  .pie-titulo { margin-bottom: .9rem; color: var(--color-estrella); font-size: 1.25rem; }
+  .pie-lista { display: grid; gap: .55rem; font-size: 1.0625rem; }
+  .pie a { transition: color .15s; }
+  .pie-lista a:hover, .pie-legal a:hover { color: var(--color-estrella); }
+  .pie-legal { border-top: 1px solid rgb(255 255 255 / .15); }
+  .red { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #fff; border-radius: 50%; }
+  .red svg { width: 22px; height: 22px; fill: currentColor; }
+  .red:hover { background: var(--color-estrella); border-color: var(--color-estrella); color: var(--color-noche); }
+}
+
+/* ============ BARRA DE RECORRIDO ============ */
+/* se oculta la barra del navegador (se sigue pudiendo hacer scroll con rueda, teclado y dedo) */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.progreso { position: fixed; right: 8px; top: 50%; z-index: 60; width: 4px; height: 38vh; margin-top: -19vh; border-radius: 4px; background: rgb(255 255 255 / .14); pointer-events: none; }
+.progreso span { display: block; height: 100%; border-radius: inherit; background: var(--acento, var(--color-estrella)); transform: scaleY(0); transform-origin: top; transition: background-color .4s; box-shadow: 0 0 10px var(--acento, var(--color-estrella)); }
+@media (max-width: 767px) { .progreso { right: 4px; width: 3px; height: 30vh; margin-top: -15vh; } }
+
